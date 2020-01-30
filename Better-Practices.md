@@ -1,0 +1,1 @@
+1.Refer [12factor](https://12factor.net/) app - for policies of a microservice project
