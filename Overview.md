@@ -2,6 +2,7 @@
 
                                  i)Opinionated
                                  ii)Http Vs TCP protocol
+                                 iii)Spring REST Vs Rest Template
 
 
 **Opinionated:**
@@ -13,3 +14,9 @@ All Essential information are provided by default.If we want other properties th
 |Http|TCP|
 |---|---|
 |Used in Application Layer| Used in Transport Layer|
+
+**Spring REST Vs Rest Template:**
+
+|Spring REST|REST Template|
+|--|--|
+|Its a REST framework like JAX-RS|Its used internally to call a different REST API|
