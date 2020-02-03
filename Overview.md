@@ -25,6 +25,8 @@ All Essential information are provided by default.If we want other properties th
 **Response:**
 
 Response can be send using Response Entity.While setting response
-             i)Response Code
-             ii)Response Body
-             iii)
+
+i)Response Code
+
+ii)Response Body
+             
