@@ -5,8 +5,8 @@
 |S.No|Type|Facilities|Example|
 |----|----|----------|-------|
 |1|Infrastructure As A Service(Iaas)|Machine Facility|EC2|
-|2|Platform As A Service(Paas)|Machine Facility with Partial Deployment facility||
-|3|Software As A Service(Saas)|Machine Facility with Complete Deployment facility and maintenance||
+|2|Platform As A Service(Paas)|Machine Facility with Partial Deployment facility|ECS|
+|3|Software As A Service(Saas)|Machine Facility with Complete Deployment facility and maintenance|EKS|
 
 **Hypervisor:**
 
