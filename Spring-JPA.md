@@ -13,6 +13,9 @@
 |i)Single-class(fine-grained)/Multiple-classes(Coarse-grained) can be combined to denote a single object (**Granularity**)|Granularity is not achievable,it has only tables & columns|
 |ii)If 2 Objects are having the same id value, they are considered same (**Identity**)<br>|No 2 rows can have the same primary key|
 |iii)Object References are directional, we can specify the object reference in necessary classes|Foreign Key associations are not directional|
+|Writing Too many Sql Queries |Not required|
+|Sql Queries needs to be rewritten if database is changed|ORM/JPA will take care of it|
+|Retrieving data needs to be iterated from ResultSet and mapped to a new object manually|It provides a readymade object without hassle|
 
 **Pre-JPA Vs JPA :**(https://dzone.com/articles/introduction-to-jpa-using-spring-boot-data-jpa)
 
