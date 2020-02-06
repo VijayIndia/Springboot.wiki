@@ -54,6 +54,9 @@
 |@Table(name="customTableName")|Providing Custom Table Name|
 |@Id|Primary Key||
 |@GeneratedValue|AutoIncrement|
+|@GeneratedValue(strategy = GenerationType.AUTO)|AutoIncrementing logic is choosen by JPA(Default:Sequence type))|
+|@GeneratedValue(strategy = GenerationType.Identity)|AutoIncrementing logic is choosen by DB,Low Performance|
+
 
 </td>
 <td>
