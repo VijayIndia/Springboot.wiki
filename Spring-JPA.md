@@ -72,3 +72,18 @@
 
 </td>
 </tr>
+</table>
+
+**Operations to be performed by JPA:**
+
+**Writing Data:**
+|Goal |Steps|
+|--|--|
+|1 Table with DB generated Primary Key |<table><tr><td>**Step 1:** In DB Table,Make Primary Key column as Auto-Increment column</td></tr><tr><td>**Step 2:** From DAO layer, don't pass the value to the auto-incremented column </td></tr></table>|
+|2 Table with Code generated Primary Key|<table><tr><td> **Step 1:** In DAO Layer</td></tr><tr><td></td></tr></table>|
+|3 Inter-related Table with 1 Primary Key & Foreign Key||
+
+**Reading Data:**
+|Goal |Steps|
+|--|--|
+|||
