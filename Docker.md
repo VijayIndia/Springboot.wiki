@@ -5,3 +5,6 @@ Multiple Containers will share the kernel of Single Operating System.
 Next Level of Containerization technology is Serverless Computing Ex:AWS Lambda where we have only functions. 
 
 
+Installing Docker in MAC:
+
+When we have more number of containers installed in our machine, then we need to use Kubernetes or Swarm inorder to manage those containers, when we have less number of containers -we don't need those kubernetes or swarm.
