@@ -17,5 +17,5 @@ Download Url:https://www.docker.com/products/docker-desktop
 
 |Command|Reason|
 |--|--|
-|docker -v|Checking the Version of Docker|
+|docker --version|Checking the Version of Docker|
 
