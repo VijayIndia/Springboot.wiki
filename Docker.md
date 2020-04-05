@@ -26,6 +26,7 @@ Requirements:
 |docker commandName --help|if in case details about specific command is needed Ex:docker container --help|
 |docker --version|Checking the Version of Docker|
 |docker version|Detailed Version of Docker|
+|docker info|Installation details of docker|
 |docker search [imagename]|To Search for Images in DockerHub|
 |docker pull [imagename]|To Pull Images from DockerHub|
 |docker images or docker image ls|To View the list of Docker Images |
