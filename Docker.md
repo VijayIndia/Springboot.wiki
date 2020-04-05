@@ -26,6 +26,10 @@ Requirements:
 |docker --version|Checking the Version of Docker|
 |docker search [imagename]|To Search for Images in DockerHub|
 |docker pull [imagename]|To Pull Images from DockerHub|
-|docker images|To View Docker Images|
+|docker images|To View the list of Docker Images, 'Created' is the day on which the image has been released |
+|docker run -name [containerName_optional] [imageName] [commands_to_run_optional]|Creating an Container from image and run the commands specified |
+|docker run -it [imageName] [commands_to_run]||
 |docker run|To create an instance of that image|
 |docker ps -a|To View All Containers|
+|docker ps|To list all running containers|
+
