@@ -17,10 +17,15 @@ Requirements:
 |--|--|
 |Docker Desktop|Latest & Docker Recommended|
 |Docker Toolbox|Oldest & Docker doesn't recommend|
+|Docker Image | Image is a constant Example: OperatingSystem in CD |
+|Docker Container|An instance of Docker Image|
 
 |Command|Reason|
 |--|--|
 |docker| To list all the Docker Commands|
 |docker --version|Checking the Version of Docker|
-|||
-
+|docker search [imagename]|To Search for Images in DockerHub|
+|docker pull [imagename]|To Pull Images from DockerHub|
+|docker images|To View Docker Images|
+|docker run|To create an instance of that image|
+|docker ps -a|To View All Containers|
