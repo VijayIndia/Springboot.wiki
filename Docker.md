@@ -17,18 +17,21 @@ Requirements:
 |--|--|
 |Docker Desktop|Latest & Docker Recommended|
 |Docker Toolbox|Oldest & Docker doesn't recommend|
-|Docker Image | Image is a constant Example: OperatingSystem in CD |
-|Docker Container|An instance of Docker Image|
+|Docker Image | Image is a constant Example: OperatingSystem in CD , 'Created' is the day on which the image has been released |
+|Docker Container|An instance of Docker Image ,'Created' is the day on which the container has been released|
 
 |Command|Reason|
 |--|--|
 |docker| To list all the Docker Commands|
+|docker commandName --help|if in case details about specific command is needed Ex:docker container --help|
 |docker --version|Checking the Version of Docker|
+|docker version|Detailed Version of Docker|
 |docker search [imagename]|To Search for Images in DockerHub|
 |docker pull [imagename]|To Pull Images from DockerHub|
-|docker images|To View the list of Docker Images, 'Created' is the day on which the image has been released |
+|docker images or docker image ls|To View the list of Docker Images |
+|docker tag imageName:oldVersion imageName:tagName|To rename the tag from latest to meaningful version Ex: docker tag alpine:latest alpine:3.10|
 |docker run -name [containerName_optional] [imageName] [commands_to_run_optional]|Creating an Container from image and run the commands specified |
-|docker run -it [imageName] [commands_to_run]||
+|docker run -it [imageName] [commands_to_run]|Creating an Interactive Shell to run the commands|
 |docker run|To create an instance of that image|
 |docker ps -a|To View All Containers|
 |docker ps|To list all running containers|
