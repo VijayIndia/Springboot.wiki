@@ -18,7 +18,7 @@ Requirements:
 |Docker Desktop|Latest & Docker Recommended|
 |Docker Toolbox|Oldest & Docker doesn't recommend|
 |Docker Image | Image is a constant Example: OperatingSystem in CD , 'Created' is the day on which the image has been released |
-|Docker Container|An instance of Docker Image ,'Created' is the day on which the container has been released|
+|Docker Container|An instance of Docker Image ,'Created' is the day on which the container has been instantiated in our machine|
 
 |Command|Reason|
 |--|--|
