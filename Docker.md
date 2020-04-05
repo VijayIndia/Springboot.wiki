@@ -36,4 +36,7 @@ Requirements:
 |docker run|To create an instance of that image|
 |docker ps -a|To View All Containers|
 |docker ps|To list all running containers|
+|docker rmi [image_name1] [image_name2]|Deleting Docker Image|
+|docker rmi $(docker images -q)|To delete all the Docker Image|
+|docker rmi $(docker images -q) -- force|To force delete all the Docker Image|
 
