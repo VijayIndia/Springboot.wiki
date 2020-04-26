@@ -1,24 +1,23 @@
-Introduction:
- The Next Level of Virtualization is Containerization where the resources are efficiently split and used. Docker is one of the Containers.
-Virtualization Layer is called Hypervisor
-Multiple Containers will share the kernel of Single Operating System.
-Next Level of Containerization technology is Serverless Computing Ex:AWS Lambda where we have only functions. 
+**Introduction:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;i)The Next Level of Virtualization is Containerization where the resources are efficiently split and used. Docker is one of the Containers.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ii)Virtualization Layer is called Hypervisor<br>
+&nbsp;&nbsp;&nbsp;&nbsp;iii)Multiple Containers will share the kernel of Single Operating System.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;iv)Next Level of Containerization technology is Serverless Computing Ex:AWS Lambda where we have only functions.<br> 
 
 
-Installing Docker Desktop in MAC:
+**Need for Kubernetes:**<br>
+&nbsp;&nbsp;&nbsp;&nbsp;i)When we have more number of containers installed in our machine- we use Kubernetes or Swarm to manage those containers<br> 
+&nbsp;&nbsp;&nbsp;&nbsp;ii)When we have less number of containers -we don't need those kubernetes or swarm.<br>
 
-When we have more number of containers installed in our machine, then we need to use Kubernetes or Swarm inorder to manage those containers when we have less number of containers -we don't need those kubernetes or swarm.
-Download Url:https://www.docker.com/products/docker-desktop
-Requirements:
-1.Mac OS Sierra or above
-2.Virtual Box Version 4.3.30 or higher
+**Docker Image Vs Container:**<br>
 
-|Docker Tools|Usage|
+|Docker Image|Docker Container|
 |--|--|
-|Docker Desktop|Latest & Docker Recommended|
-|Docker Toolbox|Oldest & Docker doesn't recommend|
-|Docker Image | Image is a constant Example: OperatingSystem in CD , 'Created' is the day on which the image has been released |
-|Docker Container|An instance of Docker Image ,'Created' is the day on which the container has been instantiated in our machine|
+|Image is a constant |An instance of Docker Image  |
+|Example: OperatingSystem in CD |Example: Windows OS installed in our machine|
+|'Created' is the day on which the image has been released|'Created' is the day on which the container has been instantiated in our machine|
+
+**Commands:**<br>
 
 |Command|Reason|
 |--|--|
