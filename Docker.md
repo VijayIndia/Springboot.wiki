@@ -9,6 +9,13 @@
 |Docker Daemon(Server)|All Local Images,Containers,Interaction with DockerHub are managed by Docker Daemon|
 |Docker Desktop(Client)|All requests are made to Docker Daemon| 
 
+vi)Docker vs Virtualization<br>
+
+|Virtualization|Docker|
+|--|---|
+|They have multiple OS <br>&nbsp;&nbsp;i)Host OS<br> &nbsp;&nbsp;ii)Guest OS(VM OS) |They have only 1 OS <br>&nbsp;&nbsp; i)Host OS|
+|It has Hypervisor|It has Docker Engine|
+ 
 
 **Need for Kubernetes:**<br>
 &nbsp;&nbsp;&nbsp;&nbsp;i)When we have more number of containers installed in our machine- we use Kubernetes or Swarm to manage those containers<br> 
@@ -31,7 +38,8 @@
 |docker --version|Checking the Version of Docker|
 |docker version|Detailed Version of Docker|
 |docker info|Installation details of docker|
-
+|docker events|To display all the internal actions happening in Docker Engine |
+|docker system df|To display the resources count of Images, Containers, Caches -Both Total and Active which are managed by Daemon|
 
 |Image Commands|Usage|
 |-------------|------|
@@ -39,7 +47,9 @@
 |docker pull [imagename]|To Pull Images from DockerHub|
 |docker tag imageName:oldVersion imageName:tagName|To rename the Docker Image tag from latest to meaningful version <br>Ex: docker tag alpine:latest alpine:3.10|
 |docker images or docker image ls|To View the list of Docker Images |
-|docker rmi [image_name1] [image_name2]|Deleting Docker Image|
+|docker image history [imagename]|To View the Steps involved in creating the Docker Images|
+|docker image inspect [imagename]|To View the detailed info of Docker Image,Containers associated with that image and a lot|
+|docker rmi [image_name1] [image_name2]<br> or<br> docker image remove [imageid]|Deleting Docker Image|
 |docker rmi $(docker images -q)|To delete all the Docker Image|
 |docker rmi $(docker images -q) -- force|To force delete all the Docker Image|
 
@@ -47,11 +57,20 @@
 |-------|------|
 |docker ps -a or docker container ls -a |To View All Containers|
 |docker ps or docker container ls |To list all running containers|
-|docker run|To create an instance of that image|
+|docker inspect containerId|To View the detailed info of a particular container<br> **Ex:** docker container inspect 6478|
+|docker run or docker container run|To create an instance of that image|
 |docker run -name [containerName_optional] [imageName] [commands_to_run_optional]|Creating an Container from image and run the commands specified |
 |docker run -it [imageName] [commands_to_run]|Creating an Interactive Shell to run the commands|
 |docker run -p HostPort:ContainerPort ImageName|Mapping the ContainerPort to our localhost(System) port<br>**Ex:** docker run -p 6001:5000 in28Min/todo:1.0.0.RELEASE|
 |docker run -d [imageName]|i)To run the container instance in background in detached mode<br>ii)Even if you press ctrl+c container instance will not stop<br> **Ex:** docker run -d in28Min/todo:1.0.0.RELEASE|
-|docker container stop containerId|To stop a Particular container<br> **Ex:** docker container stop 38155 |
-|docker logs containerId|To view the logs of that container<br> **Ex:** docker logs cf1ae2d6cc94 |
-|docker logs -f containerId|To view the tail logs of that container<br> **Ex:** docker logs -f cf1ae2d6cc94 |
+|docker run --restart=always [imageName]|i)To configure that container should turn on whenever Docker is restarted<br>ii)Its especially used for Database Containers as DB should be always available<br>**Ex:** docker run --restart=always mysql:8.0.19-1debian10<br>iii)By default restart=no<br>|
+|docker run -m xxxm --cpu-quote yyyy |i)To Set the Maximum Memory Usage **-m** Ex: -m 512m <br> ii)To Set the maximum CPU Usage **--cpu-quote** Ex:--cpu-quote 5000<br>**Ex:** docker run -m 512m --cpu-quote 5000<br>iii)Maximum CPU Quote is 100,000|
+|docker pause [containerid]|i)To Suspend the Container<br> **Ex:** docker pause 38155|
+|docker unpause [containerId]|i)To resume the Container<br> **Ex:** docker unpause 38155|
+|docker stop [containerId]|i)To stop a Particular container<br>ii)Internally it sends 'SIGTERM' signal to stop the container slowly<br> **Ex:** docker stop 38155 |
+|docker kill [containerId]|i)To stop a Particular container forcefully<br> ii)Internally it sends 'SIGKILL' signal to stop the container fastly<br> **Ex:** docker kill 38155|
+|docker container prune|To Delete all the Stopped containers|
+|docker logs [containerId]|To view the logs of that container<br> **Ex:** docker logs cf1ae2d6cc94 |
+|docker logs -f [containerId]|To view the tail logs of that container<br> **Ex:** docker logs -f cf1ae2d6cc94 |
+|docker top [containerId]|To See all the process which are running inside a container<br>**Ex:** docker top cf1ae2d6cc94|
+|docker stats|To display the Memory and CPU used by Container|
