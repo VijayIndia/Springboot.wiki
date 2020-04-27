@@ -46,6 +46,7 @@ vi)Docker vs Virtualization<br>
 |docker search [imagename]|To Search for Images in DockerHub|
 |docker pull [imagename]|To Pull Images from DockerHub|
 |docker tag imageName:oldVersion imageName:tagName|To rename the Docker Image tag from latest to meaningful version <br>Ex: docker tag alpine:latest alpine:3.10|
+|docker build -t ImageName:tagName .|i)To Create an Image from Docker File<br>ii)Don't forget the **"."** at the end|
 |docker images or docker image ls|To View the list of Docker Images |
 |docker image history [imagename]|To View the Steps involved in creating the Docker Images|
 |docker image inspect [imagename]|To View the detailed info of Docker Image,Containers associated with that image and a lot|
@@ -79,7 +80,7 @@ vi)Docker vs Virtualization<br>
 |docker top [containerId]|To See all the process which are running inside a container<br>**Ex:** docker top cf1ae2d6cc94|
 |docker stats|To display the Memory and CPU used by Container|
 
-**Steps to Build an image from our jar:**<br>
+**Steps to Build an image from our jar:(Manually)**<br>
 |Steps|Usage|Command|
 |-----|------|-------|
 |Step1|Build the Jar file using Maven Command|mvn clean package|
@@ -87,3 +88,14 @@ vi)Docker vs Virtualization<br>
 |Step3|Copy the Jar file from machine into Jdk image|docker cp target/hello.jar containerId:/tmp|
 |Step3.1|Store the Container containing our jar & jdk as an Image with startup command|docker commit ExecutableCommand containerId ImageName:tagName<br>**Ex:** docker commit --change='CMD ["java","-jar","/tmp/hello-world-rest-api.jar"]' 2b870af7fa4c firstimage:1.0  |
 |Step4|Run the Jar|docker run -p 8123:8080 firstimage:1.0 |
+
+
+**Steps to Build an image from our jar:(through Dockerfile)**<br>
+|Steps|Usage|Command|
+|-----|-----|-------|
+|Step1|Create a DockerFile without any Extension||
+|Step2|BaseImage is specified|FROM openjdk:8-jdk-alpine|
+|Step2.1|Exposing the Container Port to 8080.This is the port number used within Docker.|EXPOSE 8080|
+|Step3|Adding our jar/war to BaseImage with a customizedname|ADD target/hello-world-rest-api.jar renamed-hello-world-rest-api.jar |
+|Step4|Adding the Executable command to run our jar and save the DockerFile|ENTRYPOINT ["sh","-c","java -jar renamed-hello-world-rest-api.jar"]|
+|Step5|Run the following command in terminal|docker build -t ImageName:tagName . <br>**Ex:** docker build -t firstImage:1.0 .|
