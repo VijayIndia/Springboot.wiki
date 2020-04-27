@@ -80,7 +80,7 @@ vi)Docker vs Virtualization<br>
 |docker top [containerId]|To See all the process which are running inside a container<br>**Ex:** docker top cf1ae2d6cc94|
 |docker stats|To display the Memory and CPU used by Container|
 
-**Steps to Build an image from our jar:(Manually)**<br>
+**Steps to Build an image from our jar(jar+Libraries):(Manually)**<br>
 |Steps|Usage|Command|
 |-----|------|-------|
 |Step1|Build the Jar file using Maven Command|mvn clean package|
@@ -90,7 +90,7 @@ vi)Docker vs Virtualization<br>
 |Step4|Run the Jar|docker run -p 8123:8080 firstimage:1.0 |
 
 
-**Steps to Build an image from our jar:(through Dockerfile)**<br>
+**Steps to Build an image from our Fat jar(jar+Libraries):(through Dockerfile)**<br>
 |Steps|Usage|Command|
 |-----|-----|-------|
 |Step1|Create a DockerFile without any Extension||
@@ -99,3 +99,21 @@ vi)Docker vs Virtualization<br>
 |Step3|Adding our jar/war to BaseImage with a customizedname|ADD target/hello-world-rest-api.jar renamed-hello-world-rest-api.jar |
 |Step4|Adding the Executable command to run our jar and save the DockerFile|ENTRYPOINT ["sh","-c","java -jar renamed-hello-world-rest-api.jar"]|
 |Step5|Run the following command in terminal|docker build -t ImageName:tagName . <br>**Ex:** docker build -t firstImage:1.0 .|
+
+i)As we know that Docker Caches Building Mechanism 
+ii)We update our Code often ,whereas as we don't update Libraries often
+iii)Also Library jars are heavy in size  
+iii)so we are splitting Libraries and Jar into separate entities.
+ 
+**Steps to Build an image from our Class files(Not Jar) and Libraries Seperately:(through Dockerfile)**<br> 
+|Steps|Usage|Command|
+|-----|-----|-------|
+|Step1|Create a DockerFile without any Extension||
+|Step2|BaseImage is specified|FROM openjdk:8-jdk-alpine|
+|Step2.1|Exposing the Container Port to 8080.This is the port number used within Docker.|EXPOSE 8080|
+|Step3|Adding our Libraries to BaseImage |COPY target/dependency/BOOT-INF/lib /app/lib |
+|Step3|Adding our META-INF to BaseImage  |COPY target/dependency/META-INF /app/META-INF |
+|Step3|Adding our Classes to BaseImage |COPY target/dependency/BOOT-INF/classes /app    |
+|Step4|Adding the Executable command to Add Libraries in classpath and provide MainClass file Name and run our Project and save the DockerFile|ENTRYPOINT [<br>"java",<br>"-cp","app:app/lib/*",//Setting ClassPath for Libraries<br> "com.in28minutes.rest.webservices.restfulwebservices.RestfulWebServicesApplication"<br>]|
+|Step5|Run the following command in terminal|docker build -t ImageName:tagName . <br>**Ex:** docker build -t firstImage:1.0 .|
+|Step 5.1|i)This is an Additional Step to optimize the query<br>ii)We can declare some Variables and use those variables inside the Docker file |ARG DEPENDENCY=target/dependency //Declaring Dependency Variable<br>COPY ${DEPENDENCY}/BOOT-INF/lib /app/lib //Using that Dependency Variable |
