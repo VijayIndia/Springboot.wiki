@@ -58,13 +58,17 @@ vi)Docker vs Virtualization<br>
 |docker ps -a or docker container ls -a |To View All Containers|
 |docker ps or docker container ls |To list all running containers|
 |docker inspect containerId|To View the detailed info of a particular container<br> **Ex:** docker container inspect 6478|
+|docker cp LocalMachine/fileName containerId:/folder|i)To copy the file from Local Machine Folder to docker Folder<br>**Ex:** docker cp target/hello.jar containerId:/tmp|
+|docker commit containerId ImageName:tagName|Creating a Image from the existing Container<br>**Ex:** docker commit 2b870 first:1.0 |
+|docker commit --change=CMD '["","",""]' containerId ImageName:tagName|Creating a Image with Startup Command to run from the existing Container<br>**Ex:** docker commit --change='CMD ["java","-jar","/tmp/helloWorld.jar"]' 2b870 image1:1.0 |
 |docker run or docker container run|To create an instance of that image|
 |docker run -name [containerName_optional] [imageName] [commands_to_run_optional]|Creating an Container from image and run the commands specified |
-|docker run -it [imageName] [commands_to_run]|Creating an Interactive Shell to run the commands|
+|docker run -it [imageName] [commands_to_run]|Creating an Interactive Shell to run the commands while container is running|
 |docker run -p HostPort:ContainerPort ImageName|Mapping the ContainerPort to our localhost(System) port<br>**Ex:** docker run -p 6001:5000 in28Min/todo:1.0.0.RELEASE|
 |docker run -d [imageName]|i)To run the container instance in background in detached mode<br>ii)Even if you press ctrl+c container instance will not stop<br> **Ex:** docker run -d in28Min/todo:1.0.0.RELEASE|
 |docker run --restart=always [imageName]|i)To configure that container should turn on whenever Docker is restarted<br>ii)Its especially used for Database Containers as DB should be always available<br>**Ex:** docker run --restart=always mysql:8.0.19-1debian10<br>iii)By default restart=no<br>|
 |docker run -m xxxm --cpu-quote yyyy |i)To Set the Maximum Memory Usage **-m** Ex: -m 512m <br> ii)To Set the maximum CPU Usage **--cpu-quote** Ex:--cpu-quote 5000<br>**Ex:** docker run -m 512m --cpu-quote 5000<br>iii)Maximum CPU Quote is 100,000|
+|docker exec containerId command|i)To Execute certain commands to container<br>**Ex:** docker exec 2b8 ls /tmp<br>ii)Its mandatory to start Container by **docker run -it containerId**<br>|
 |docker pause [containerid]|i)To Suspend the Container<br> **Ex:** docker pause 38155|
 |docker unpause [containerId]|i)To resume the Container<br> **Ex:** docker unpause 38155|
 |docker stop [containerId]|i)To stop a Particular container<br>ii)Internally it sends 'SIGTERM' signal to stop the container slowly<br> **Ex:** docker stop 38155 |
@@ -74,3 +78,12 @@ vi)Docker vs Virtualization<br>
 |docker logs -f [containerId]|To view the tail logs of that container<br> **Ex:** docker logs -f cf1ae2d6cc94 |
 |docker top [containerId]|To See all the process which are running inside a container<br>**Ex:** docker top cf1ae2d6cc94|
 |docker stats|To display the Memory and CPU used by Container|
+
+**Steps to Build an image from our jar:**<br>
+|Steps|Usage|Command|
+|-----|------|-------|
+|Step1|Build the Jar file using Maven Command|mvn clean package|
+|Step2|Setup the prerequisite for running the Jar Ex: openjdk:8-jdk-alpine|docker run -dit openjdk:8-jdk-alpine<br>i)'openjdk:8-jdk-alpine' contains basic essentials to run jar |
+|Step3|Copy the Jar file from machine into Jdk image|docker cp target/hello.jar containerId:/tmp|
+|Step3.1|Store the Container containing our jar & jdk as an Image with startup command|docker commit ExecutableCommand containerId ImageName:tagName<br>**Ex:** docker commit --change='CMD ["java","-jar","/tmp/hello-world-rest-api.jar"]' 2b870af7fa4c firstimage:1.0  |
+|Step4|Run the Jar|docker run -p 8123:8080 firstimage:1.0 |
