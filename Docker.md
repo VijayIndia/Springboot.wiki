@@ -144,3 +144,42 @@ iv)So we are splitting Libraries and Jar into separate entities. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;ii)This is not much in use<br>
 &nbsp;&nbsp;&nbsp;&nbsp;iii)Refer the following article for Xml and Docker File Configuration:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://github.com/in28minutes/docker-crash-course/tree/master/01-hello-world-rest-api<br>
+
+**Steps to Build a image for a WAR file using Docker File & Spotify Plugin:**<br>
+
+|Steps|Usage|Command|
+|-----|-----|-------|
+|Step 0|Add the Spotify Maven Plugin to pom.xml|\<plugin\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<groupId\>com.spotify\</groupId\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<artifactId\>dockerfile-maven-plugin\</artifactId\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<version\>1.4.10\</version\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<executions\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<execution\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<id\>default\</id\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<goals\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<goal\>build\</goal\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\</goals\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\</execution\><br>&nbsp;&nbsp;&nbsp;&nbsp;\</executions\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<configuration\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<repository\>repo/${project.name}\</repository\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<tag\>${project.version}\</tag\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<skipDockerInfo\>true\</skipDockerInfo\><br>&nbsp;&nbsp;&nbsp;&nbsp;\</configuration\><br>\</plugin\><br>|
+|Step1|Create a Docker File||
+|Step2|BaseImage is specified,We need to mention WebServer here|FROM tomcat:8.0.51-jre8-alpine|
+|Step3|Specify the Port number to run|EXPOSE 8080|
+|Step 4|Delete the Previously Existing war file|RUN rm -rf /usr/local/tomcat/webapps/*|
+|Step 5|copy the web war file to tomcat/webapps/ |COPY ./target/*.war /usr/local/tomcat/webapps/ROOT.war|
+|Step 6|Command to start the Tomcat Server|CMD ["catalina.sh","run"]|
+
+**Commands used in Docker file:**
+|Command|Usage|Example|
+|------|---------|-----|
+|FROM|JDK is only needed to run the jar|FROM openjdk:8-jdk-alpine|
+|FROM|Tomcat like WebServer is used to run the war|FROM tomcat:8.0.51-jre8-alpine|
+|ADD |i)It can copy files,directories from source to dest <br>ii)It can also download files or unzip from source to dest |Ex:ADD *.jar app.jar<br>**Ex:** ADD http://www.downloadjar.com/abc.jar def.jar|
+|COPY|i)It can also copy files,directories from source to dest<br>ii)It doesn't support any other operations<br>iii)Its the recommended command compared to ADD|**Ex:** COPY *.war destination.war<br>|
+|CMD|i)At runtime we can overide the CMD commands<br>ii)Now instead of running catalina.sh command it runs ping www.google.com| **Ex:** CMD ["catalina.sh","run"]<br>&nbsp;&nbsp;&nbsp;&nbsp;docker run abc.war ping www.google.com<br>|
+|ENTRYPOINT|i)We can't override anything at runtime,<br>ii)if needed then we needed to give --entrypoint<br>iii)Its the recommended command compared to CMD| **Ex:** ENTRYPOINT ["sh","-c","java -jar /app.jar"]<br>docker run in28min/hello-world:1.0.0-SNAPSHOT|
+
+
+**Pushing Image to DockerHub:**<br>
+Method 1:<br>
+|Steps|Usage|Command|
+|-----|-----|-------|
+|Step 1|Signup in DockerHub and get DockerId & Password||
+|Step 2|In Spotify plugin,Configuration->Repository section<br>Configure the repositoryId/projectName|\<configuration\><br>\<repository\>dockerId/${project.name}\</repository\><br>\<tag\>${project.version}\</tag\><br>\</configuration\>|
+|Step 2|In DockerforDesktop login to dockerhub|docker login<br>UserName:dockerId<br>Password:password|
+|Step 3|Upload DockerImage to DockerHub |docker push dockerId/ImageName:tagName|
+
+Method 2:<br>
+
+|Steps|Usage|Command|
+|-----|-----|-------|
+|Step 1|Adding the DockerHub Repo details|\<servers\><br>&nbsp;&nbsp;\<server\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<id\>docker-repo.example.com\</id\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<username\>me\</username\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<password\>mypassword\</password\><br>&nbsp;&nbsp;\</server\><br>&nbsp;&nbsp;\</servers\>|
+|Step 2|Add the goal|\<execution\><br>&nbsp;&nbsp;\<goals\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<goal\>push\</goal\><br>\<goals\><br></execution>|
