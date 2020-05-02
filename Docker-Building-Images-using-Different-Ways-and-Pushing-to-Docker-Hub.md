@@ -76,18 +76,6 @@ iv)So we are splitting Libraries and Jar into separate entities. <br>
 &nbsp;&nbsp;&nbsp;&nbsp;iii)Refer the following article for Xml and Docker File Configuration:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://github.com/in28minutes/docker-crash-course/tree/master/01-hello-world-rest-api<br>
 
-### Steps to Build a image for a WAR file using Docker File & Spotify Plugin:<br>
-
-|Steps|Usage|Command|
-|-----|-----|-------|
-|Step 0|Add the Spotify Maven Plugin to pom.xml|\<plugin\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<groupId\>com.spotify\</groupId\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<artifactId\>dockerfile-maven-plugin\</artifactId\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<version\>1.4.10\</version\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<executions\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<execution\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<id\>default\</id\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<goals\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<goal\>build\</goal\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\</goals\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\</execution\><br>&nbsp;&nbsp;&nbsp;&nbsp;\</executions\><br>&nbsp;&nbsp;&nbsp;&nbsp;\<configuration\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<repository\>repo/${project.name}\</repository\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<tag\>${project.version}\</tag\><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\<skipDockerInfo\>true\</skipDockerInfo\><br>&nbsp;&nbsp;&nbsp;&nbsp;\</configuration\><br>\</plugin\><br>|
-|Step1|Create a Docker File||
-|Step2|BaseImage is specified,We need to mention WebServer here|FROM tomcat:8.0.51-jre8-alpine|
-|Step3|Specify the Port number to run|EXPOSE 8080|
-|Step 4|Delete the Previously Existing war file|RUN rm -rf /usr/local/tomcat/webapps/*|
-|Step 5|copy the web war file to tomcat/webapps/ |COPY ./target/*.war /usr/local/tomcat/webapps/ROOT.war|
-|Step 6|Command to start the Tomcat Server|CMD ["catalina.sh","run"]|
-
 ### Pushing Image to DockerHub:<br>
 ### &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a)Semi Automatic Method to Push to DockerHub:<br>
 |Steps|Usage|Command|
