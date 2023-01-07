@@ -4,4 +4,6 @@
 
 3. URI names are Case Sensitive, using small letter is recommended.
 
- 
+**MicroService Architecure:** <br>
+
+![Microservice_Architecture](https://user-images.githubusercontent.com/15185122/211121806-24cba544-f125-46b2-92c5-2ef24fa55b20.jpeg)
